@@ -40,4 +40,9 @@ The table below deduplicates reports by ID and classifies each report using tena
 - Track each cause in its own ticket rather than merging solely on subject line.
 - Re-check `oneDayMove` reports separately when investigating timezone or off-by-one-day shifts.
 
+## Resolution (05 Oct)
+
+- **`parser`**: fixed (`fix(dates): parse dd/mm for eu locales`) — closed as completed.
+- **`hint`**: won't fix (`booking-v3 form retired`) — closed as not planned.
+
 <RenderStamp {signature} />
