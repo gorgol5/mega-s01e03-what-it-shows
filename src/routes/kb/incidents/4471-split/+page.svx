@@ -1,0 +1,43 @@
+---
+layout: runbook
+title: '#4471 · split by cause'
+owner: Michał Gorgolewski
+status: living
+reviewed: 2026-12-30
+signature: 'v1.eyJzdWIiOiIzMDI2NiIsImF1ZCI6ImNoYWxsZW5nZTp3aGF0LWl0LXNob3dzIiwiaWF0IjoxNzk4NjM1NTUxLCJleHAiOjE3OTg3MjE5NTF9.-TfyANlPrX_TF5MDsydqVuLhjYSEXPzr-YtcbDyLGJU'
+---
+
+<script>
+  import CauseTable from '#lib/kb/CauseTable.svelte';
+  import QueueTimeline from '#lib/kb/QueueTimeline.svelte';
+  import Callout from '#lib/kb/Callout.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+</script>
+
+Ticket `#4471` was merged on subject line alone under [decision 0001](/kb/decisions/0001-dedupe-by-subject), which hid distinct date bugs inside one queue.
+
+<Callout kind="warn">
+Do not rely on <code>meta.intakeTag</code> or raw export row counts: overlapping export pages repeat report IDs, and intake tags are browser guesses rather than tenant-derived causes.
+</Callout>
+
+## Live breakdown by cause
+
+The table below deduplicates reports by ID and classifies each report using tenant locale and booking form version (`causes.ts` and `locales.ts`):
+
+<CauseTable ticket={4471} />
+
+### What each cause means
+
+- **`parser`**: The shared date parser reads dates month-first (`MM/DD`), flipping day and month for EU day-first tenants across `app`, `email`, and `booking-v2` form submissions. Note that `desk-notes.json` flags a small subset of reports read as a one-day or timezone shift (`oneDayMove`), which remain counted under `parser` by tenant and footnoted beneath the table.
+- **`hint`**: On `booking-v3` web forms (`channel: "form"`), the field displays an `MM/DD/YYYY` hint to EU day-first tenants (`alder.physio`, `copper.studio`, `pale.harbour`), so users type month-first while the form interprets their input day-first.
+
+## Queue timeline
+
+<QueueTimeline ticket={4471} />
+
+## Next steps for triage
+
+- Track each cause in its own ticket rather than merging solely on subject line.
+- Re-check `oneDayMove` reports separately when investigating timezone or off-by-one-day shifts.
+
+<RenderStamp {signature} />
